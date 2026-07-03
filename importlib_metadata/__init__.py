@@ -1164,6 +1164,12 @@ def packages_distributions() -> Mapping[str, list[str]]:
     >>> pkgs = packages_distributions()
     >>> all(isinstance(dist, collections.abc.Sequence) for dist in pkgs.values())
     True
+
+    Note: This function reads ``top_level.txt``, a setuptools-specific
+    file that is not part of any packaging PEP. Editable installs using
+    :pep:`660` backends other than setuptools may not produce this
+    file, so the returned mapping may be incomplete for those packages.
+    This may change with :pep:`794`.
     """
     pkg_to_dist = collections.defaultdict(list)
     for dist in distributions():
